@@ -1,0 +1,4 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": { "windows": [{"label": "main", "title": "CaveStudio", "width": 1280, "height": 820, "minWidth": 800, "minHeight": 500, "dragDropEnabled": false, "decorations": false}] }
+}

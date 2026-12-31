@@ -1,0 +1,15 @@
+[package]
+name = "studio-ink"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+studio-cave = { path = "../studio-cave" }
+bytemuck.workspace = true
+pollster.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+png = "0.18.1"

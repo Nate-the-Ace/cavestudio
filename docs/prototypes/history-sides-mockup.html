@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CaveStudio history: earlier and current</title>
+<style>:root{color-scheme:dark;--fg:#e6e4df;--ctl:#3a3d42;--line:#54585e;--hov:#474b51;--deep:#17181a;--dim:#b0ada5;--on:#54432e;--gold:#d99a4e}
+*{box-sizing:border-box}body{margin:0;background:#1d1f22;color:var(--fg);font:14px/1.4 -apple-system,"Segoe UI",sans-serif}.page{max-width:1340px;margin:auto;padding:16px 18px 60px}h1{font-size:20px;margin:0 0 10px}h3{margin:0 0 8px;font-size:16px}.item{padding:14px 0;border-top:1px solid #3a3d42}
+select,button{font:inherit;color:inherit;background:var(--ctl);border:1px solid var(--line);border-radius:5px;padding:3px 7px;min-height:26px}:focus-visible{outline:2px solid var(--gold);outline-offset:1px}input{accent-color:var(--gold)}
+.set{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}.set label{display:flex;gap:6px;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:8px 0}.opts>div{background:#2e3135;border:1px solid #54585e;padding:12px}.opts b.n{display:block;margin-bottom:8px}
+#src{position:fixed;left:0;top:0;width:1500px;height:1000px;opacity:0;pointer-events:none;z-index:-1;border:0}
+.view{position:relative;background:var(--deep);outline:3px solid var(--gold);outline-offset:-3px;overflow:hidden}.scroll{position:absolute;inset:0;overflow:auto;display:grid;scrollbar-width:none}.sheet{position:relative;margin:auto;box-shadow:0 3px 18px #000a}.side{position:absolute;inset:0;overflow:hidden}.side>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.over{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cut{position:absolute;width:22px;margin-left:-11px;cursor:ew-resize;touch-action:none;pointer-events:auto}.cut::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--gold)}.cut::after{content:'';position:absolute;left:3px;top:50%;width:16px;height:30px;margin-top:-15px;border-radius:8px;background:var(--gold)}
+.tag{position:absolute;white-space:nowrap;font-size:12.5px;font-weight:600;line-height:18px;padding:4px 10px}.tag.then{background:var(--gold);color:#201a12}.tag.now{background:#26282b;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.flags .then{border-radius:6px 0 0 6px}.flags .now{border-radius:0 6px 6px 0}.corners .tag{border-radius:6px}.band .tag{overflow:hidden;text-overflow:ellipsis;height:26px;border-radius:0}.band .now{text-align:right}
+.edge{position:absolute;border:3px solid var(--gold);border-right:0}.edge.now{border:3px solid #8d9299;border-left:0}</style>
+<iframe id="src" title="Source" tabindex="-1" aria-hidden="true"></iframe>
+<div class="page"><h1>History: which side is which</h1>
+<div class="item" data-fb="hands-on"><h3>Try it</h3><div class="set" id="set"></div><div id="try"></div></div>
+<div class="item" data-fb="mark"><h3>How the sides are marked</h3><div class="opts" id="mark"></div></div>
+<div class="item" data-fb="words"><h3>What they say</h3><div class="opts" id="words"></div></div></div>
+<script type="module">
+const $ = (q, d = document) => d.querySelector(q), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, nap = (t) => new Promise((r) => setTimeout(r, t));
+const MARK = ['Flags on the divider', 'Labels in the corners', 'Band above the page', 'Flags and colored edges'], WORDS = { 'Previous and Current': ['Previous', 'Current'], 'Before and After': ['Before', 'After'], 'Time and Now': ['Yesterday, 4:12 PM', 'Now'], 'Previous with its time': ['Previous, 4:12 PM', 'Current'] };
+let A, B; // the page then and now, drawn by the app itself
+async function draw() {
+  const f = $('#src'); f.src = '/app/ui/index.html?sample=photos'; await new Promise((r) => { f.onload = r; }); const W = f.contentWindow; for (let i = 0; i < 60 && !W.studio?.doc?.layers; i++) await nap(150); await nap(1200); const S = W.studio; W.document.querySelector('#hello')?.close?.(); if (W.document.querySelector('#history').getAttribute('aria-pressed') !== 'true') W.document.querySelector('#history').click(); await nap(400);
+  const go = async () => { S.setTool('select'); await nap(450); }, take = async () => { await S.lookAt(S.steps[0]); await nap(200); const n = W.document.querySelector('#now'), out = { ratio: S.doc.W / S.doc.H, parts: [...n.children].map((c) => c.localName === 'canvas' ? (() => { const k = el('canvas', { width: c.width, height: c.height }); if (c.width) k.getContext('2d').drawImage(c, 0, 0); k.style.mixBlendMode = c.style.mixBlendMode; return k; })() : c.outerHTML) }; S.leave(); await nap(200); return out; };
+  await go(); S.doc.layers[1].items.push({ id: 9001, t: 'tree', kind: 'Oak', h: 4, seed: 5, m: [1, 0, 0, 1, 6, 17], x: 0, y: 0, st: { op: 1 } }); await go(); A = await take();
+  const p = S.doc.layers.flatMap((l) => l.items).find((o) => o.t === 'photo'); for (const l of S.doc.layers) l.items = l.items.filter((o) => o.id !== p.id && o.id !== 9001); S.doc.map.x += 2; await go(); B = await take(); f.remove();
+}
+let count = 0;
+const side = (s) => { const n = ++count; return el('div', { className: 'side' }, ...s.parts.map((p) => { if (typeof p !== 'string') { const k = el('canvas', { width: p.width, height: p.height }); if (p.width) k.getContext('2d').drawImage(p, 0, 0); k.style.mixBlendMode = p.style.mixBlendMode; return k; } const t = el('template', { innerHTML: p.replace(/-now(?=["')])/g, '-s' + n) }); return t.content.firstElementChild; })); };
+function view(o, live) {
+  const h = live ? 620 : 380, then = side(A), now = side(B), sheet = el('div', { className: 'sheet' }, then, now), scroll = el('div', { className: 'scroll' }, sheet), cut = el('div', { className: 'cut' }), over = el('div', { className: 'over' }), v = el('div', { className: 'view', style: `height:${h}px` }, scroll, over); let at = o.at ?? .5;
+  const [a, b] = WORDS[o.words], ta = el('div', { className: 'tag then', textContent: a }), tb = el('div', { className: 'tag now', textContent: b }), ea = el('div', { className: 'edge' }), eb = el('div', { className: 'edge now' }); over.className = 'over ' + { [MARK[0]]: 'flags', [MARK[1]]: 'corners', [MARK[2]]: 'band', [MARK[3]]: 'flags' }[o.mark]; if (o.mark === MARK[3]) over.append(ea, eb); over.append(cut, ta, tb);
+  const set = (t, s) => Object.assign(t.style, s), px = (n) => n + 'px';
+  const place = () => { const V = v.getBoundingClientRect(), R = sheet.getBoundingClientRect(), k = V.width / v.offsetWidth || 1, l = (R.left - V.left) / k, t = (R.top - V.top) / k, w = R.width / k, hh = R.height / k, x = l + at * w, vw = v.offsetWidth;
+    now.style.clipPath = `inset(0 0 0 ${at * 100}%)`; const top = Math.max(t, 3), bottom = Math.min(t + hh, h - 3), L = Math.max(l, 3), Q = Math.min(l + w, vw - 3); set(cut, { left: px(x), top: px(top), height: px(bottom - top) });
+    if (o.mark === MARK[0] || o.mark === MARK[3]) { const y = Math.max(top - 26, 8); set(ta, { right: px(vw - x - 1), top: px(y) }); set(tb, { left: px(x + 1), top: px(y) }); set(ea, { left: px(l), top: px(t), width: px(at * w), height: px(hh) }); set(eb, { left: px(x), top: px(t), width: px(w * (1 - at)), height: px(hh) }); }
+    if (o.mark === MARK[1]) { set(ta, { left: px(L + 10), top: px(top + 10), visibility: x - L < ta.offsetWidth + 20 ? 'hidden' : '' }); set(tb, { right: px(vw - Q + 10), top: px(top + 10), visibility: Q - x < tb.offsetWidth + 20 ? 'hidden' : '' }); }
+    if (o.mark === MARK[2]) { const y = Math.max(top - 32, 3); set(ta, { left: px(L), width: px(Math.max(0, x - L)), top: px(y), padding: x - L < 30 ? 0 : '' }); set(tb, { left: px(x), width: px(Math.max(0, Q - x)), top: px(y), padding: Q - x < 30 ? 0 : '' }); } };
+  const size = () => { const W = v.clientWidth, w = Math.min(W - 60, (h - 90) * A.ratio) * (o.zoom ? 2.4 : 1); sheet.style.width = px(w); sheet.style.height = px(w / A.ratio); if (o.zoom && !v.once) { v.once = 1; scroll.scrollLeft = (scroll.scrollWidth - W) / 2; scroll.scrollTop = (scroll.scrollHeight - h) / 2; } place(); };
+  scroll.onscroll = place; new ResizeObserver(size).observe(v);
+  cut.onpointerdown = (e) => { e.preventDefault(); e.stopPropagation(); cut.setPointerCapture(e.pointerId); cut.onpointermove = (m) => { const r = sheet.getBoundingClientRect(); at = Math.max(0, Math.min(1, (m.clientX - r.left) / r.width)); if (live) S.at = at; place(); }; cut.onpointerup = cut.onpointercancel = () => { cut.onpointermove = null; }; };
+  cut.onclick = (e) => e.stopPropagation(); return v;
+}
+const S = { mark: MARK[0], words: 'Previous and Current', zoom: false, at: .5 };
+const pick = (L, name, k) => { const s = el('select', { ariaLabel: name }, ...L.map((n) => el('option', { textContent: n, selected: S[k] === n }))); s.onchange = () => { S[k] = s.value; show(); }; return el('label', {}, name, s); };
+function show() { $('#set').replaceChildren(pick(MARK, 'Marked by', 'mark'), pick(Object.keys(WORDS), 'Words', 'words'), (() => { const c = el('input', { type: 'checkbox', checked: S.zoom }); c.onchange = () => { S.zoom = c.checked; show(); }; return el('label', {}, c, 'Zoomed in'); })()); $('#try').replaceChildren(view(S, true)); }
+const card = (host, n, node) => { const c = el('div', {}, el('b', { className: 'n', textContent: n }), node); c.dataset.choice = n; $(host).append(c); };
+await draw(); show();
+for (const n of MARK) card('#mark', n, view({ mark: n, words: 'Previous and Current' }));
+for (const n of Object.keys(WORDS)) card('#words', n, view({ mark: MARK[0], words: n }));
+document.body.append(el('script', { src: 'tools/feedback.js' })); // once the options are there
+window.ready = true;
+</script>

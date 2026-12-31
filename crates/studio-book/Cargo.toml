@@ -1,0 +1,18 @@
+[package]
+name = "studio-book"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+studio-cave = { path = "../studio-cave" }
+cave-oplog.workspace = true
+cave-shield.workspace = true
+cave-sqlite.workspace = true
+pollster.workspace = true
+sha2 = "0.11"
+# the page compares what it gets back as text, so fields keep their order;
+# a number must come back from text as the very same number, or it would look like a change
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }

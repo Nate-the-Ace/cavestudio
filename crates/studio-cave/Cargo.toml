@@ -1,0 +1,27 @@
+[package]
+name = "studio-cave"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+cave-doc.workspace = true
+cave-geom.workspace = true
+cave-id.workspace = true
+cave-mesh.workspace = true
+cave-notebook.workspace = true
+cave-oplog.workspace = true
+cave-photo.workspace = true
+cave-scans.workspace = true
+cave-scene.workspace = true
+cave-shield.workspace = true
+cave-sqlite.workspace = true
+cave-survey.workspace = true
+cave-team.workspace = true
+cave-voice.workspace = true
+bytemuck.workspace = true
+pollster.workspace = true
+miniz_oxide = "0.8"

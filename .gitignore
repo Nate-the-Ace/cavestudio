@@ -1,0 +1,6 @@
+/target
+.DS_Store
+/out
+node_modules
+/app/src-tauri/gen
+.wrangler

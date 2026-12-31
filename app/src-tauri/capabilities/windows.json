@@ -1,0 +1,1 @@
+{ "identifier": "windows", "platforms": ["windows"], "windows": ["main"], "permissions": ["core:window:allow-minimize", "core:window:allow-toggle-maximize", "core:window:allow-close"] }

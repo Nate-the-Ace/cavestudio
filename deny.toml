@@ -1,0 +1,24 @@
+# A licence outside this list stops the build. Raise it with Nathan; do not add it quietly.
+[graph]
+# What we ship. Linux parts of the window library are never built.
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc"]
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "Unicode-3.0", "CC0-1.0", "BSL-1.0"]
+unused-allowed-license = "allow"
+# MPL-2.0 for these five only, decided by Nathan 2026-12-27. All come with Tauri, unchanged. Only option-ext is in the
+# app; the rest are build tools. Any other MPL part still stops the build. If one of their files is ever changed and
+# shipped, that file must be published.
+exceptions = [
+    { crate = "option-ext", allow = ["MPL-2.0"] },
+    { crate = "cssparser", allow = ["MPL-2.0"] },
+    { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+    { crate = "dtoa-short", allow = ["MPL-2.0"] },
+    { crate = "selectors", allow = ["MPL-2.0"] },
+]
+private = { ignore = true }
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = ["https://github.com/Nate-the-Ace/cavecad-rs"]

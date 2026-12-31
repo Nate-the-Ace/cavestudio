@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/studio-cave", "crates/studio-book", "crates/studio-ink", "crates/studio-export", "crates/studio-sync", "app/src-tauri"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+# CaveCAD's own modules, always by fixed commit.
+cave-oplog  = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-shield = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-sqlite = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-survey = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-doc    = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-id     = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-photo  = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-notebook = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-scene = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-mesh = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-geom = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-team = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-voice = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+cave-scans = { git = "https://github.com/Nate-the-Ace/cavecad-rs", rev = "c0354dbfd1c38df5f8291ecb1c16a2374ce4bdfd" }
+bytemuck = { version = "1", features = ["derive"] }
+wgpu = "31.0.1"
+pollster = "0.4"

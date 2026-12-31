@@ -1,0 +1,12 @@
+// cavestudio.app on Cloudflare's free plan. deploy.sh publishes it.
+{
+  "name": "cavestudio-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "../../site", "binding": "ASSETS", "run_worker_first": ["/tell-me"] },
+  "d1_databases": [{ "binding": "LIST", "database_name": "cavestudio-list", "database_id": "3dfb0e9d-1385-4263-bf0d-94e0276f7f79" }],
+  "routes": [{ "pattern": "cavestudio.app", "custom_domain": true }, { "pattern": "www.cavestudio.app", "custom_domain": true }]
+}

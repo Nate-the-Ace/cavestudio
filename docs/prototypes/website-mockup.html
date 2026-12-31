@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cavestudio.app</title>
+<style>:root{color-scheme:dark;--bg:#26282b;--fg:#e6e4df;--ctl:#3a3d42;--line:#54585e;--hov:#474b51;--deep:#17181a;--head:#2e3135;--dim:#b0ada5;--on:#54432e;--gold:#d99a4e;--ink:#201a12}*{box-sizing:border-box}body{margin:0;background:#1d1f22;color:var(--fg);font:14px/1.4 -apple-system,"Segoe UI",sans-serif}.page{max-width:1500px;margin:auto;padding:16px 18px 60px}h1{font-size:20px;margin:0 0 10px}h3{margin:0 0 8px;font-size:16px}.item{padding:16px 0;border-top:1px solid #3a3d42}a{color:var(--gold)}button{font:inherit;color:inherit;background:var(--ctl);border:1px solid var(--line);border-radius:5px;padding:3px 10px;min-height:26px;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:8px 0}.opts>div{background:var(--head);border:1px solid var(--line);padding:12px;min-width:0}.opts b.n{display:block;margin-bottom:8px}#page{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.view{height:560px;overflow:hidden;border:1px solid var(--deep);background:#111;position:relative}.view iframe{border:0;width:1280px;transform-origin:0 0;position:absolute;left:0;top:0}.go{margin-top:9px;display:flex;gap:16px}.h{font:28px/1.1 Georgia,serif}.dim{color:var(--dim)}
+</style><div class="page"><h1>cavestudio.app</h1>
+<div class="item" data-fb="Page"><h3>Page</h3><div class="opts" id="page"></div></div>
+<div class="item" data-fb="Also keep" data-many><h3>Also keep, whichever page wins</h3><div class="opts" id="keep"></div></div>
+<div class="item" data-fb="Headline"><h3>Headline</h3><div class="opts" id="head"></div></div>
+<div class="item" data-fb="Email list"><h3>Email list</h3><div class="opts" id="mail"></div></div>
+<div class="item" data-fb="Address"><h3>Address on pinwheel</h3><div class="opts" id="host"></div></div></div>
+<script>
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.flat(9));return e},opts=(id,L)=>document.querySelector(id).append(...L.map(([n,...k])=>{const d=el('div',{},el('b',{className:'n',textContent:n}),k);d.dataset.choice=n;return d}));
+const page=(f)=>{const i=el('iframe',{src:`website/${f}.html`,title:f}),v=el('div',{className:'view'},i);new ResizeObserver(()=>{const s=v.clientWidth/1280;i.style.transform=`scale(${s})`;i.style.height=560/s+'px'}).observe(v);return[v,el('div',{className:'go'},el('a',{href:`website/${f}.html`,target:'_blank',textContent:'Open full page'}))]};
+opts('#page',[['Map sheet',...page('sheet')],['Lamp in the dark',...page('descent')],['Framed on a wall',...page('gallery')]]);
+const note=(t)=>el('div',{className:'dim',textContent:t});
+opts('#keep',[['Switch the look of one map',note('From Map sheet')],['Lamp that uncovers the map',note('From Lamp in the dark')],['Depth gauge while scrolling',note('From Lamp in the dark')],['Framed prints that open large',note('From Framed on a wall')]]);
+opts('#head',['CaveStudio','Bring the cave to light','Hang it at the salon'].map((t)=>[t,el('div',{className:'h',textContent:t})]));
+opts('#mail',[['None for now',note('Only: coming to the Mac App Store')],['Tell me when it is out',note('One email box, addresses kept on pinwheel')]]);
+opts('#host',[['One more domain on the plan',note('Its own folder, away from CaveCAD. Pinwheel has to allow it; the plan has 0 now')],['Share the CaveCAD folder',note('Works on the plan as it is, but changes how the live CaveCAD site is served')],['Forward to studio.cavecad.com',note('Works on the plan as it is; visitors see the cavecad.com address')]]);
+const f=document.createElement('script');f.src='tools/feedback.js';document.body.append(f);
+</script></html>

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CaveStudio tree shapes</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#1d1f22;color:#e6e4df;font:14px/1.4 -apple-system,"Segoe UI",sans-serif}.page{max-width:1340px;margin:auto;padding:16px 18px 60px}h1{font-size:20px;margin:0 0 10px}h3{margin:0 0 8px;font-size:16px}.item{padding:14px 0;border-top:1px solid #3a3d42}
+button,select{font:inherit;color:inherit;background:#3a3d42;border:1px solid #54585e;border-radius:5px;padding:3px 9px;min-height:28px}button:hover{background:#474b51}:focus-visible{outline:2px solid #d99a4e;outline-offset:1px}
+.set{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}.set label{display:flex;gap:6px;align-items:center}
+.opts{display:grid;gap:14px}.opts>div{background:#2e3135;border:1px solid #54585e;padding:12px}.opts b{display:block;margin-bottom:8px}svg{display:block;width:100%;background:#fbf7ec}</style>
+<div class="page"><h1>Tree shapes</h1>
+<div class="item" data-fb="hands-on"><h3>Try it</h3><div class="set" id="set"></div><div id="try"></div></div>
+<div class="item" data-fb="amount"><h3>How different each New shape is</h3><div class="opts" id="amount"></div></div>
+</div>
+<script type="module">
+import { tree as now } from '/app/ui/art.js';
+import { tree } from './trees.js';
+const $ = (s) => document.querySelector(s), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const KINDS = ['Pine', 'Oak', 'Juniper'], K = { 'Some': .4, 'Plenty': .75, 'Wild': 1.1 }, INK = '#3a2b26', svg = (w, h) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); return s; };
+const draw = (n, kind, h, seed) => K[n] ? tree(kind, h, seed, INK, false, K[n]) : now(kind, h, seed, INK, false), at = (s, g, x, y) => { const o = document.createElementNS(s.namespaceURI, 'g'); o.setAttribute('transform', `translate(${x} ${y})`); o.append(g); s.append(o); };
+const line = (s, w, y) => { const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', `M0 ${y}H${w}`); p.setAttribute('stroke', INK); p.setAttribute('stroke-width', .02); s.append(p); };
+let o = { kind: 'Oak', n: 'Plenty', seeds: [4021, 77, 912] };
+const pick = (L, name, v, go) => el('label', {}, name, el('select', { ariaLabel: name, onchange: (e) => { go(e.target.value); show(); } }, ...L.map((x) => el('option', { textContent: x, selected: x === v }))));
+function show() { const s = svg(16, 4.4); o.seeds.forEach((q, i) => at(s, draw(o.n, o.kind, [3.9, 3.1, 2.2][i], q), [3.2, 8.2, 12.6][i], 4.2)); line(s, 16, 4.2); $('#try').replaceChildren(s); }
+$('#set').append(pick(KINDS, 'Tree', o.kind, (v) => { o.kind = v; }), pick(['As now', ...Object.keys(K)], 'Difference', o.n, (v) => { o.n = v; }), el('button', { textContent: 'New shape', onclick: () => { o.seeds = o.seeds.map((q) => o.n === 'As now' ? q + 97 : 1 + Math.floor(Math.random() * 2e9)); show(); } }));
+show();
+for (const n of ['As now', ...Object.keys(K)]) { const s = svg(26, 6.6), c = el('div', {}, el('b', { textContent: n }), s); c.dataset.choice = n; KINDS.forEach((k, j) => { for (let i = 0; i < 6; i++) at(s, draw(n, k, 1.9, 300 + i * 97 + j), 2.4 + i * 4.25, 2.05 + j * 2.15); line(s, 26, 2.05 + j * 2.15); }); $('#amount').append(c); }
+document.body.append(el('script', { src: 'tools/feedback.js' })); // once the options are there
+</script>
