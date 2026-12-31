@@ -8,7 +8,7 @@ A desktop app that turns a `.cavecad` cave into a salon-quality map or poster. C
 
 - **For:** cave mappers making convention entries, grotto posters and expedition prints.
 - **Goal:** a sheet good enough to enter in the NSS cartographic salon.
-- **Sold as:** free to download with every tool open. A one-time purchase removes the watermark from exports. No subscription. No account is needed: caves stored on the computer always work. Invited CaveCAD members can also sign in and use their caves from the CaveCAD server (section 5).
+- **Free and open source** (GPL3) with every tool open: no purchase, no watermark, no subscription. No account is needed: caves stored on the computer always work. Invited CaveCAD members can also sign in and use their caves from the CaveCAD server (section 5).
 
 **Rules that shape everything**
 
@@ -160,8 +160,8 @@ One native engine in Rust draws both screen and print, so they match. Menus and 
 | **studio-3d** | 3D and lifted views |
 | **studio-page** | Layout, text, templates, scales, keys |
 | **studio-view** | Screen canvas: zoom, selection, handles |
-| **studio-export** | PDF and PNG, watermark |
-| **studio-app** | Window, menus, panels, store purchase |
+| **studio-export** | PDF, PNG, JPEG, TIFF and SVG |
+| **studio-app** | Window, menus, panels |
 
 Each part is testable alone. Only studio-app knows about windows or stores, and only studio-sync about the server.
 
@@ -192,7 +192,6 @@ Each part is testable alone. Only studio-app knows about windows or stores, and 
 | Sign-in expired | Asks to sign in again; saved copies still open |
 | No longer shared with this person | Their sheets and saved copy still open; no more updates |
 | Server cave newer than CaveStudio understands | Keeps the last good copy; says to update CaveStudio |
-| Store unreachable | A past purchase keeps working offline |
 
 ## 9. Order of work
 
@@ -201,11 +200,11 @@ Each stage gets its own plan and approval. A stage is done when Nathan can do it
 | Stage | Contents | Test |
 |---|---|---|
 | **0. Prove it** | Native canvas with web panels in one window on Mac and Windows; print-size drawing; a store-style build that opens a file; read a server cave | Measurements below are met |
-| **1. First sheet** | Open a cave from the computer or, signed in, from the server, Salon and Blank templates, plan view, wall shaper, four looks, words, furniture, frames, undo, save, update map, watermarked export | Make a plain Pitfall sheet and print it |
+| **1. First sheet** | Open a cave from the computer or, signed in, from the server, Salon and Blank templates, plan view, wall shaper, four looks, words, furniture, frames, undo, save, update map, export | Make a plain Pitfall sheet and print it |
 | **2. Layers** | Poster sync, levels, stacking, shafts, level pages, lifted view, section line, section shaper, profile, detail view, elevation scale, ground, topo | Rebuild the Stairstep sheet, without floor marks or cavers |
 | **3. Floor** | Floor brush, line brush, symbols, water, pen, eraser | Draw a floor plan by hand that beats the art study |
 | **4. Life** | Cavers, headlamps, 3D view, photos, trees | Rebuild the Big Room section |
-| **5. Release** | Remaining templates, salon check, purchase and clean export, store listings | Three other cave mappers each finish a sheet |
+| **5. Release** | Remaining templates, salon check, release | Three other cave mappers each finish a sheet |
 
 **Stage 0 passes if**, on a 48 × 36 in Stairstep sheet:
 - panning and zooming hold 60 frames a second on Nathan's Mac
@@ -229,7 +228,7 @@ If web panels and the native canvas will not share a window well, the panels are
 
 1. *(Replaced on 2026-12-31 by section 7: free, and open source.)* **App stores only.** The stores handle payment. No licence keys, no payment handling of our own. The website links to the stores.
 2. **Mac first**, Windows in the same release if stage 0 goes well.
-3. **Watermark** is a visible mark across free exports.
+3. *(Dropped on 2026-12-31: exports carry no mark.)*
 
 4. **Server access** is for invited CaveCAD members only. Caves and photos come down first; posters sync later. Survey never goes up.
 5. **Salon targets**, from Nathan's notes on nine winning maps: hillside with trees (Laurel Caverns, Silvertip), topo (Sistema Cheve), depth color (Fisher Ridge), very dense detail (Sarah Furnace), pull-out details (Antelope Springs), tall elevation scale (Sunshine Canyon), water depth color (Taj Mahal), photos tied to the map (Slaughter Canyon).

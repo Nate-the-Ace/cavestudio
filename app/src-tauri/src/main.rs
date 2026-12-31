@@ -2,8 +2,6 @@
 
 mod books;
 mod check;
-#[cfg(all(feature = "debug-purchase", target_os = "macos"))]
-mod debug;
 mod export;
 mod files_mac;
 mod fonts_mac;
@@ -57,17 +55,7 @@ struct Begin {
     scene: Option<Scene>,
     /// Checks go straight to a sheet.
     shelf: bool,
-    /// Whether the app has been bought: no mark, and clean files.
-    bought: bool,
 }
-
-/// The App Store's record goes here.
-#[cfg(not(all(feature = "debug-purchase", target_os = "macos")))]
-fn bought(_: &AppHandle) -> bool {
-    false
-}
-#[cfg(all(feature = "debug-purchase", target_os = "macos"))]
-use debug::bought;
 
 #[tauri::command]
 fn begin(app: AppHandle) -> Result<Begin, String> {
@@ -89,7 +77,6 @@ fn begin(app: AppHandle) -> Result<Begin, String> {
         project,
         scene,
         shelf: !check::on(),
-        bought: bought(&app),
     })
 }
 
@@ -355,10 +342,6 @@ fn main() {
     let app = app.menu(menu);
     app.manage(Open::default())
         .on_menu_event(|app, event| {
-            #[cfg(all(feature = "debug-purchase", target_os = "macos"))]
-            if debug::chosen(app, &event) {
-                return;
-            }
             let _ = app.emit("menu", event.id().as_ref());
         })
         .on_window_event(|window, event| {
@@ -371,8 +354,6 @@ fn main() {
         .register_asynchronous_uri_scheme_protocol("cavephoto", photos::serve)
         .setup(|app| {
             pen_mac::start(app.handle().clone());
-            #[cfg(all(feature = "debug-purchase", target_os = "macos"))]
-            debug::start(app.handle())?;
             check::start(app.get_webview_window("main").ok_or("no window")?);
             #[cfg(debug_assertions)]
             live::start(app.handle().clone());

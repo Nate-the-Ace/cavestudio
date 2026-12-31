@@ -79,12 +79,6 @@
       const p = T()[0], at = (u, v) => [...p.getContext('2d').getImageData(Math.round(p.width * u), Math.round(p.height * v), 1, 1).data]; await say('paper goes clear, pencil stays', at(.5, .5)[3] < 20 && at(.143, .5)[3] > 100); await say('its copy is in the file', /^[0-9a-f]{64}$/.test(S.doc.pages['scans/here.png']?.sha));
       const b = p.getBoundingClientRect(), q = await S.composed(300, 200), r = q.getContext('2d').getImageData(0, 0, 300, 200).data; S.doc.trace = { on: false }; S.all(); const e = (await S.composed(300, 200)).getContext('2d').getImageData(0, 0, 300, 200).data; await say('it never prints', b.width > 20 && r.every((v, i) => Math.abs(v - e[i]) < 4));
     }
-    if (which === 'bought') { // only in a build with the Debug menu
-      const X = S.out, mark = () => !!$('#free'), clean = async (k) => { X.set('kind', k); X.set('dpi', 100); const H = X.host, was = H.outMarkup, shapes = H.outShapes; let own = 0; H.outMarkup = (t) => { own++; return was(t); }; H.outShapes = (t) => { own++; return shapes(t); }; await X.run(); H.outMarkup = was; H.outShapes = shapes; return X.ended?.show ? own > 0 : null; };
-      await S.sheetReady(); await say('not bought at first: the sheet is marked', mark());
-      await app('bought yes'); await until('bought: the mark goes at once', () => !mark()); X.open(); await until('the export screen is ready', () => X.ready); for (const k of ['PDF', 'SVG']) await say(`bought ${k}: words and lines of its own`, await clean(k) === true);
-      await app('bought no'); for (const k of ['PDF', 'SVG']) await say(`not bought ${k}: one marked picture`, await clean(k) === false); X.close(); await until('not bought again: the mark is back', mark);
-    }
     if (which === 'export') {
       S.reset('Tabloid', 'Stacked profile sheet'); await S.sheetReady(); const pro = items().find((o) => o.t === 'profile'), press = async (x, y) => app(`click ${onSheet(x / S.doc.W, y / S.doc.H).join(' ')}`), ropes = () => items().filter((o) => o.t === 'rope'), men = () => items().filter((o) => o.t === 'caver');
       let r; for (let i = -4; i <= 4 && !r; i++) { S.setTool('rope'); S.all(); await press(pro.x + i * .8, pro.y); await nap(120); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await nap(120); r = ropes().find((o) => o.pro); }

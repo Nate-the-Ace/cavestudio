@@ -1,9 +1,8 @@
 #!/bin/sh
-# Builds out/CaveStudio.app the way the App Store needs it: sandboxed and signed. Uploads nothing.
+# Builds out/CaveStudio.app, sandboxed and signed. Uploads nothing.
 set -e
 cd "$(dirname "$0")/.."
-# DEBUG=1 adds the Debug menu, to try the app as bought and as not bought; never for the store
-cargo build --release -p cavestudio --features "tauri/custom-protocol${DEBUG:+,debug-purchase}"
+cargo build --release -p cavestudio --features tauri/custom-protocol
 app="${APP:-out/CaveStudio.app}" # another place while the usual one is open
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"

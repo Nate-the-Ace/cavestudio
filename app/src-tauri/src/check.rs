@@ -18,7 +18,7 @@ pub fn on() -> bool {
 
 /// This check starts without the work an earlier one left.
 pub fn anew() -> bool {
-    which().is_some_and(|w| w == "sheet" || w == "export" || w == "bought" || w == "paint" || w == "scans" || w == "server" || w == "photos")
+    which().is_some_and(|w| w == "sheet" || w == "export" || w == "paint" || w == "scans" || w == "server" || w == "photos")
 }
 
 pub fn start(window: WebviewWindow) {
@@ -68,8 +68,6 @@ pub fn checked(window: WebviewWindow, line: String) -> Option<Facts> {
                 let _ = std::fs::remove_dir_all(h.0.join("pictures"));
             }
         }
-        #[cfg(feature = "debug-purchase")]
-        ("bought", _) => crate::debug::set(window.app_handle(), words[1] == "yes"),
         ("spoil", _) => crate::shelf::spoil_for_check(window.app_handle()),
         ("ruin", _) => crate::shelf::ruin_for_check(window.app_handle()),
         (w @ ("wreck" | "heal"), _) => crate::shelf::wreck_for_check(window.app_handle(), w == "heal"),

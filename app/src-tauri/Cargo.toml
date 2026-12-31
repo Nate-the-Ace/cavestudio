@@ -5,10 +5,6 @@ edition.workspace = true
 publish.workspace = true
 license.workspace = true
 
-[features]
-# a Debug menu that plays at having bought the app; never in a store build
-debug-purchase = []
-
 [build-dependencies]
 tauri-build = "2"
 
