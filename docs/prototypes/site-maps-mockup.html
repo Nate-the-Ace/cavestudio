@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website maps</title>
+<!-- shows out/site-new, a trial copy of site/ made with tools/site-art/maps.js -->
+<style>:root{color-scheme:dark;--fg:#e6e4df;--line:#54585e;--head:#2e3135}*{box-sizing:border-box}body{margin:0;background:#1d1f22;color:var(--fg);font:14px/1.4 -apple-system,"Segoe UI",sans-serif}.page{max-width:1560px;margin:auto;padding:16px 18px 60px}h1{font-size:20px;margin:0 0 10px}h3{margin:0 0 8px;font-size:16px}.item{padding:16px 0;border-top:1px solid #3a3d42}
+.stage{position:relative;overflow:hidden;border:1px solid #111;height:min(74vh,820px);margin-bottom:18px}iframe{border:0;position:absolute;left:0;top:0;width:1280px;transform-origin:0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:8px 0}.opts>div{background:var(--head);border:1px solid var(--line);padding:10px;min-width:0;font-weight:600;font-size:15px}.opts img{display:block;width:100%;height:170px;object-fit:contain;margin-bottom:8px}</style>
+<div class="page"><h1>Website maps</h1><div class="stage"><iframe title="The home page with new maps"></iframe></div>
+<div class="item" data-fb="First on the wall"><h3>First on the wall</h3><div class="opts" id="first"></div></div>
+<div class="item" data-fb="Leave out" data-many><h3>Leave any out?</h3><div class="opts" id="out"></div></div>
+<div class="item" data-fb="Picture of the app"><h3>In the picture of the app</h3><div class="opts" id="app"></div></div></div>
+<script>
+const M={ink:'Ink and wash',water:'Watercolor',expedition:'Expedition',night:'Lamplight',blueprint:'Blueprint',profile:'Extended profile'},I='/out/site-new/img/',$=(q)=>document.querySelector(q);
+const opts=(id,L,pre='')=>$('#'+id).append(...L.map((k)=>{const d=document.createElement('div'),i=new Image();i.src=I+pre+k+'.webp';i.alt='';d.append(i,M[k]);d.dataset.choice=M[k];d.dataset.k=k;return d}));
+opts('first',['ink','water','expedition','night','blueprint']);opts('out',Object.keys(M));opts('app',['expedition','night','ink'],'app-');
+const got=(id)=>[...document.querySelectorAll(`#${id} .picked`)].map((e)=>e.dataset.k),f=$('iframe');
+function lay(){const d=f.contentDocument,W=d?.querySelector('.wall');if(!W)return;const fig=(k)=>W.querySelector(`[data-map=${k}]`),R=[...W.querySelectorAll('.row')],[top,,mid,low]=R,gone=got('out'),first=got('first')[0]||'ink';
+ const wide=['ink','expedition','night'],tall=['water','blueprint'],lead=(L)=>L.includes(first)?[first,...L.filter((k)=>k!==first)]:L,[a,b,c]=lead(wide),[p,q]=lead(tall);top.append(...(tall.includes(first)?[fig(p),fig(a)]:[fig(a),fig(p)]));mid.append(fig(b),fig(c));low.prepend(fig(q));
+ for(const k in M)fig(k).style.display=gone.includes(k)?'none':'';for(const r of [top,mid])r.style.display=[...r.children].every((e)=>e.style.display==='none')?'none':'';
+ const app=d.querySelector('.app'),src='img/app-'+(got('app')[0]||'expedition')+'.webp';if(!app.src.endsWith(src))app.src=src}
+f.onload=()=>{lay();f.contentWindow.scrollTo(0,f.contentDocument.querySelector('.wall').offsetTop-30)};f.src='/out/site-new/index.html';new ResizeObserver(()=>{const p=f.parentNode,z=p.clientWidth/1280;f.style.transform=`scale(${z})`;f.style.height=p.clientHeight/z+'px'}).observe(f.parentNode);
+new MutationObserver((R)=>{if(R.some((m)=>m.target.dataset?.choice))lay()}).observe($('.page'),{subtree:true,attributes:true,attributeFilter:['class']});
+</script><script src="tools/feedback.js"></script></html>

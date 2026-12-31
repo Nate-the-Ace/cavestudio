@@ -24,7 +24,7 @@ export async function shaft() {
 }
 /** everyone on the Cross sections sheet, first two rows */
 export async function sections() {
-  st.go(st.sheets.find((s) => s.n === 'Cross sections').id); await st.sheetReady(); const ppi = 105, X = 2, Y = 5, H = 1150, L = (await lift()).filter((o) => (o.y - Y) * ppi < H), C = await part(3400, H, X, Y, ppi), at = (q) => [+((q.x - X) * ppi).toFixed(1), +((q.y - Y) * ppi).toFixed(1)];
+  st.go(st.sheets.find((s) => s.n === 'Cross sections').id); Object.assign(st.doc.map, { look: 'Ink and wash', s: [1, .75, .8, 1] }); st.doc.back = { paper: 'Plain' }; st.all(); await st.sheetReady(); await wait(600); const ppi = 105, X = 2, Y = 5, H = 1150, L = (await lift()).filter((o) => (o.y - Y) * ppi < H), C = await part(3400, H, X, Y, ppi), at = (q) => [+((q.x - X) * ppi).toFixed(1), +((q.y - Y) * ppi).toFixed(1)];
   const s = strip(L.map((o) => ({ pose: o.pose, kind: o.kind, frames: frames((t) => idle(o.pose, o.seed, t)) })), 200, INK);
   return { sheet: jpg(C), strip: s.url, head: heads([0, 1, 2]), data: { w: 3400, h: H, foot: ppi * L[0].k, cavers: L.map((o) => { const [x, y] = at(o); return { x, y, kind: o.kind, pose: NAME[o.pose], dir: o.dir, beam: o.beam, room: o.room.map(at) }; }), heads: s.heads } };
 }
