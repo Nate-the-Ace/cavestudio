@@ -155,7 +155,7 @@ Toolbar (Nathan, 2026-12-31): as wide as its tools and scroll bar need, so none 
 
 ## cavestudio.app (live 2026-12-31)
 
-- `site/`: the page Nathan picked from `docs/prototypes/website-mockup.html`: Framed on a wall, headline "CaveStudio", "Coming to an App Store near you!", an email box. It is on Cloudflare's free plan (pinwheel's plan holds one site): `tools/site-cloud/deploy.sh` publishes it, `worker.js` there keeps the addresses in a private database, and `deploy.sh list` shows them.
+- `site/`: the page Nathan picked from `docs/prototypes/website-mockup.html`: Framed on a wall, headline "CaveStudio", "Free for every caver. Open source, and on its way.", a GitHub link at the top, an email box (words picked from `docs/prototypes/site-words-mockup.html`). It is on Cloudflare's free plan (pinwheel's plan holds one site): `tools/site-cloud/deploy.sh` publishes it, `worker.js` there keeps the addresses in a private database, and `deploy.sh list` shows them.
 - Stairstep Cave is a placeholder until Nathan picks the cave that takes its place.
 - Live on Cloudflare since 2026-12-31, both cavestudio.app and www, certificates made and renewed by Cloudflare.
 - The cavers move on the website only (2026-12-31): three survey out from the shaft room (laser, point, and a sketcher seated on the breakdown symbol), ten look about in the cross sections. `tools/site-art/make.sh` makes the pictures without cavers and the frames from the app's own `figure.js` and `stance.js`, which stay unchanged and unpublished; `site/cavers.js` plays them. For the real cave, point it at those sheets. Still for visitors who ask for less movement.
