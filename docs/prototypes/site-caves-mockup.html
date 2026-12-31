@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample cave</title>
+<!-- pictures in out/caves, of the caves tools/site-art/caves.py draws -->
+<style>:root{color-scheme:dark;--fg:#e6e4df;--line:#54585e;--head:#2e3135}*{box-sizing:border-box}body{margin:0;background:#1d1f22;color:var(--fg);font:15px/1.4 -apple-system,"Segoe UI",sans-serif}.page{max-width:1560px;margin:auto;padding:16px 18px 60px}h1{font-size:20px;margin:0 0 10px}h3{margin:0 0 8px;font-size:16px}.item{padding:16px 0;border-top:1px solid #3a3d42}img{display:block;width:100%;height:auto}
+.caves{display:grid;gap:16px}.caves>div{background:var(--head);border:1px solid var(--line);padding:12px}.caves b{display:block;font-size:17px;margin-bottom:8px}.caves b span{font-weight:400;color:#b0ada5;margin-left:10px;font-size:15px}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.names>div{background:#faf8f2;color:#181a1d;border:1px solid var(--line);padding:18px;font:26px Georgia,serif}</style>
+<div class="page"><h1>Sample cave</h1><div class="item" data-fb="Cave"><h3>Which cave</h3><div class="caves"></div></div><div class="item" data-fb="Name"><h3>Its name</h3><div class="names"></div></div></div>
+<script>
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},pick=(e,v)=>{e.dataset.choice=v;return e};
+for(const [k,n,s] of [['deep','Deep cave','460 ft deep, three big pits, four levels'],['river','River cave','155 ft deep, one main passage with side streams'],['maze','Maze cave','140 ft deep, almost a mile of crossing passages']])document.querySelector('.caves').append(pick(el('div',{},el('b',{},n,el('span',{textContent:s})),el('div',{className:'three'},...['look','tint','side'].map((v)=>el('img',{src:`/out/caves/${k}-${v}.webp`,width:1800,height:1200,alt:`${n}, ${{look:'plan in ink and wash',tint:'plan in watercolor',side:'profile in lamplight'}[v]}`})))),n));
+for(const n of ['Crooked Kettle Cave','Lantern Moth Cave','Borrowed Boot Cave','Stairstep Cave'])document.querySelector('.names').append(pick(el('div',{textContent:n}),n));
+</script><script src="tools/feedback.js"></script></html>
